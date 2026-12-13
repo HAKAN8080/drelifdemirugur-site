@@ -61,14 +61,34 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#0a1a3a]">
+      <section className="relative grid overflow-hidden bg-[#0a1a3a] md:grid-cols-2">
+        <a
+          href="https://kitaplik.thorius.com.tr/kitap/terra"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t("terraBadgeAria")}
+          className="group relative block"
+        >
+          <video
+            className="aspect-video w-full object-cover"
+            src="/terra.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+          <div className="pointer-events-none absolute inset-0 flex items-end justify-center pb-4 transition group-hover:bg-black/15 md:pb-6">
+            <span className="aurora-badge">{t("terraBadge")}</span>
+          </div>
+        </a>
         <Link
           href="/books"
           aria-label={t("auroraBadgeAria")}
           className="group relative block"
         >
           <video
-            className="aspect-[16/7] w-full object-cover sm:aspect-[21/8] md:aspect-[24/8]"
+            className="aspect-video w-full object-cover"
             src="/vid.mp4"
             autoPlay
             muted
@@ -76,7 +96,7 @@ export default async function HomePage({ params }: Props) {
             playsInline
             preload="metadata"
           />
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/15 transition group-hover:bg-black/25">
+          <div className="pointer-events-none absolute inset-0 flex items-end justify-center bg-black/10 pb-4 transition group-hover:bg-black/25 md:pb-6">
             <span className="aurora-badge">{t("auroraBadge")}</span>
           </div>
         </Link>
