@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 type Props = { params: Promise<{ locale: string }> };
 
+const TERRA_GOOGLE_PLAY_URL = "https://play.google.com/store/books/details?id=o909EgAAQBAJ";
 const TERRA_KITAPLIK_URL = "https://kitaplik.thorius.com.tr/kitap/terra";
 const AURORA_KITAPLIK_URL = "https://kitaplik.thorius.com.tr/kitap/aurora";
 const AURORA_AMAZON_URL = "https://www.amazon.com/dp/B0HC2FWZ74";
@@ -87,6 +88,14 @@ export default async function BooksPage({ params }: Props) {
                 className="btn-primary"
               >
                 {t("ctaTerraBuy")}
+              </a>
+              <a
+                href={TERRA_GOOGLE_PLAY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                {t("ctaGooglePlay")}
               </a>
             </div>
           </div>
