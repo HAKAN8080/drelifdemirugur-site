@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 type Props = { params: Promise<{ locale: string }> };
 
+const TERRA_KITAPLIK_URL = "https://kitaplik.thorius.com.tr/kitap/terra";
 const AURORA_KITAPLIK_URL = "https://kitaplik.thorius.com.tr/kitap/aurora";
 const AURORA_AMAZON_URL = "https://www.amazon.com/dp/B0HC2FWZ74";
 const AURORA_KOBO_TR_URL = "https://www.kobo.com/tr/tr/ebook/aurora-183";
@@ -47,6 +48,54 @@ export default async function BooksPage({ params }: Props) {
       <article className="mt-14 border-t border-cloud-200 pt-10">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start">
           <a
+            href={TERRA_KITAPLIK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative mx-auto w-44 shrink-0 overflow-hidden shadow-[0_18px_40px_-18px_rgba(26,47,69,0.45)] transition hover:opacity-95 sm:mx-0 sm:w-52"
+          >
+            <Image
+              src="/terra-cover.jpg"
+              alt={t("terraTitle")}
+              width={416}
+              height={624}
+              className="h-auto w-full"
+              priority
+            />
+          </a>
+          <div className="min-w-0 flex-1">
+            <span className="aurora-badge">{t("newBadge")}</span>
+            <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl text-cloud-ink">
+              {t("terraTitle")}
+            </h2>
+            <p className="mt-2 text-sm text-purple-600">{t("terraSubtitle")}</p>
+            <p className="mt-4 text-[0.95rem] leading-relaxed text-cloud-muted">
+              {t("terraBlurb")}
+            </p>
+            <p className="mt-5 font-[family-name:var(--font-display)] text-lg italic text-cloud-ink">
+              {`“${t("terraQuote")}”`}
+            </p>
+
+            <p className="mt-6 text-[0.95rem] leading-relaxed text-cloud-ink">
+              {t("terraOnSale")}
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={TERRA_KITAPLIK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                {t("ctaTerraBuy")}
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article className="mt-14 border-t border-cloud-200 pt-10">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-start">
+          <a
             href={AURORA_AMAZON_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -58,7 +107,6 @@ export default async function BooksPage({ params }: Props) {
               width={416}
               height={624}
               className="h-auto w-full"
-              priority
             />
           </a>
           <div className="min-w-0 flex-1">
